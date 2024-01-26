@@ -30,8 +30,8 @@
         "typescript": "^5.1.6"
     },
     "dependencies": {
-        "@mosconautas/test": "^0.0.1-beta",
-        "@mosconautas/text": "0.0.1-beta",
+        "@mosconautas/test": "^0.0.1-alpha.0",
+        "@mosconautas/text": "0.0.1-alpha.0",
         "jose": "^5.1.3",
         "jsonwebtoken": "^9.0.2"
     }

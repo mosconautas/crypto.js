@@ -1,5 +1,7 @@
 # Plugin de crypto (in alpha)
 
+Este pacote possui um conjunto de utilitários para lidar com geração de identificadores, compressão e descompressão de dados, codificação, criação de hash... entre outras funções de criptografia.
+
 ## Instalação
 
 Para instalar o plugin, basta executar o seguinte comando:

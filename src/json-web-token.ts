@@ -1,4 +1,4 @@
-import { JwtPayload, Secret, SignOptions, VerifyOptions } from "jsonwebtoken";
+import type { JwtPayload, Secret, SignOptions, VerifyOptions } from "jsonwebtoken";
 
 export type Payload<T = JwtPayload> = JwtPayload & T;
 
@@ -12,7 +12,7 @@ export interface IJsonWebTokenEncoder {
 
 export namespace IJsonWebTokenEncoder {
 	export interface IOptions {
-		payload: JwtPayload;
+		payload: Payload;
 		secret: Secret;
 		options: SignOptions;
 	}
@@ -26,7 +26,7 @@ export namespace IJsonWebTokenVerifier {
 	export interface IOptions {
 		token: string;
 		secret: string;
-		options: VerifyOptions;
+		options?: VerifyOptions;
 	}
 }
 
