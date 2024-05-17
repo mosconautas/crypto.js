@@ -1,32 +1,42 @@
 import { CamelCaseConverter } from "@mosconautas/text";
-import { createHash, randomUUID } from "node:crypto";
-import type { IIdentify } from "../identifier";
+import { createHash } from "node:crypto";
+import { v1, v3, v4, v5, v6, v7, validate } from "uuid";
+import type { IStringIdentifierGenerator, IUuidIdentifierGenerator, IUuidIdentifierVerifier } from "../identifier";
 
-export class Guid implements IIdentify {
+export class Guid implements IUuidIdentifierGenerator, IUuidIdentifierVerifier, IStringIdentifierGenerator {
     public static readonly instance: Guid = new Guid();
 
-    public uuid(): string {
-        return randomUUID();
+    public uuid(): string;
+    public uuid(version: 3 | 5, value: string | Uint8Array, namespace: "url" | "dns"): string;
+    public uuid(version: 1 | 4 | 6 | 7): string;
+    public uuid(version?: 1 | 3 | 4 | 5 | 6 | 7, value?: string | Uint8Array, namespace?: "url" | "dns"): string;
+    public uuid(version?: 1 | 3 | 4 | 5 | 6 | 7, value?: string | Uint8Array, namespace?: "url" | "dns"): string {
+        switch (version) {
+            case 1:
+                return v1();
+            case 3:
+                return v3(value!, namespace === "url" ? v3.URL : v3.DNS);
+            case 4:
+                return v4();
+            case 5:
+                return v5(value!, namespace === "url" ? v5.URL : v5.DNS);
+            case 6:
+                return v6();
+            case 7:
+                return v7();
+            default:
+                throw new Error(`Unsupported version '${version}'`);
+        }
     }
 
-    public uid(length = 28): string {
-        return Array.from({ length: Math.min(28, Math.max(20, length)) })
-            .map(() => Guid.Characters[Math.floor(Math.random() * Guid.Characters.length)])
-            .join("");
-    }
-
-    public isUuid(value: string): boolean {
-        return Guid.PatternUuid.test(value);
-    }
-
-    public isUid(value: string): boolean {
-        return Guid.PatternUid.test(value);
+    public isUuid(uuid: string): boolean {
+        return validate(uuid);
     }
 
     public byString(value: string): string {
         const buffer = Buffer.from(CamelCaseConverter.instance.convert(value));
 
-        const hash = createHash("sha1").update(buffer).digest();
+        const hash = createHash("sha1").update(buffer.toString("base64"), "base64").digest();
 
         hash[8] = (hash[8] & 0xbf) | 0x80;
         hash[6] = (hash[6] & 0x0f) | 0x40;
@@ -42,16 +52,7 @@ export class Guid implements IIdentify {
 }
 
 export namespace Guid {
-    export const Characters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    export const UidEmpty: string = "0000000000000000000000000000";
     export const UuidEmpty: string = "00000000-0000-0000-0000-000000000000";
 
-    export const PatternUid: RegExp = /^([0-9a-zA-Z]{20,28})$/i;
     export const PatternUuid: RegExp = /^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
-
-    export const uid = Guid.instance.uid;
-    export const uuid = Guid.instance.uuid;
-    export const isUid = Guid.instance.isUid;
-    export const isUuid = Guid.instance.isUuid;
-    export const byString = Guid.instance.byString;
 }
