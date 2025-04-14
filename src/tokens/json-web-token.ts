@@ -14,7 +14,7 @@ export class JsonWebToken implements IJsonWebToken {
 
     public async verify<T>(options: IJsonWebTokenVerifier.IOptions): Promise<Payload<T> | null> {
         try {
-            return verify(options.token, options.secret, options.options) as Payload<T>;
+            return verify(options.token, options.secret, options.options) as unknown as Payload<T>;
         } catch (error) {
             return null;
         }
