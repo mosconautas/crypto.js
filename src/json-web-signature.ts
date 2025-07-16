@@ -1,5 +1,5 @@
 export interface IJsonWebSignatureDecoder {
-    decode(jws: string): Promise<string>;
+    decode<T = any>(jws: string): Promise<T>;
 }
 
 export interface IJsonWebSignature extends IJsonWebSignatureDecoder {}
