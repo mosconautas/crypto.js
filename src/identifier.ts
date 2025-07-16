@@ -1,7 +1,8 @@
 import { Encoding } from "node:crypto";
 
 export interface IIdentifier
-    extends IUlidIdentifierGenerator,
+    extends
+        IUlidIdentifierGenerator,
         IUuidIdentifierGenerator,
         ICuidIdentifierGenerator,
         IHashIdIdentifierGenerator,
